@@ -5,7 +5,7 @@ import { submitOrder } from '../actions'
 export default async function PublicOrderPage({ params }: { params: Promise<{ seller_id: string }> }) {
   const { seller_id } = await params
 
-  
+
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
@@ -15,25 +15,36 @@ export default async function PublicOrderPage({ params }: { params: Promise<{ se
 
         <form action={submitOrder} className="space-y-4">
           <input type="hidden" name="seller_id" value={seller_id} />
-          
+
           <div>
             <label className="text-xs font-bold uppercase text-slate-400">Your Full Name</label>
-            <input name="customer_name" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none" />
+            <input name="customer_name" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none text-black" />
           </div>
 
           <div>
             <label className="text-xs font-bold uppercase text-slate-400">Phone Number (M-Pesa)</label>
-            <input name="customer_phone" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none" />
+            <input name="customer_phone" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none text-black" />
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-[10px] font-black uppercase text-slate-400 ml-2">Email Address</label>
+            <input
+              type="email"
+              name="customer_email"
+              required
+              placeholder="customer@example.com"
+              className="w-full p-4 rounded-2xl border-2 border-slate-100 focus:border-slate-900 outline-none transition-all text-black"
+            />
           </div>
 
           <div>
             <label className="text-xs font-bold uppercase text-slate-400">Delivery Location (Building/Hse No)</label>
-            <input name="delivery_location" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none" />
+            <input name="delivery_location" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none text-black" />
           </div>
 
           <div>
             <label className="text-xs font-bold uppercase text-slate-400">Amount Paid (Ksh)</label>
-            <input name="amount" type="number" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none" />
+            <input name="amount" type="number" required className="w-full p-3 border-2 border-slate-100 rounded-xl mt-1 focus:border-blue-600 outline-none text-black" />
           </div>
 
           <div>

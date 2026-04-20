@@ -28,7 +28,26 @@ export default function OrderList({ initialOrders }: { initialOrders: any[] }) {
     }, [supabase])
 
     const handleStatusChange = async (id: string, status: string) => {
-        await updateOrderStatus(id, status)
+        // 1. Optimistic Update: Update the UI immediately
+        setOrders((prev) =>
+            prev.map((order) =>
+                order.id === id ? { ...order, status: status } : order
+            )
+        );
+
+        // 2. If the side panel is open for this order, update it too
+        if (selectedOrder?.id === id) {
+            setSelectedOrder((prev: any) => ({ ...prev, status: status }));
+        }
+
+        // 3. Trigger the database update
+        try {
+            await updateOrderStatus(id, status);
+        } catch (error) {
+            // Rollback if the database update fails
+            console.error("Failed to update status:", error);
+            setOrders(initialOrders);
+        }
     }
 
     return (
@@ -69,9 +88,9 @@ export default function OrderList({ initialOrders }: { initialOrders: any[] }) {
                                         <div className="flex justify-center">
                                             {/* Thumbnail in the table so you don't even have to click to see it */}
                                             <div className="h-16 w-12 bg-slate-100 rounded-md overflow-hidden border border-slate-200 shadow-sm relative group">
-                                                <img 
-                                                    src={order.receipt_url} 
-                                                    alt="Proof" 
+                                                <img
+                                                    src={order.receipt_url}
+                                                    alt="Proof"
                                                     className="h-full w-full object-cover"
                                                 />
                                                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -82,11 +101,10 @@ export default function OrderList({ initialOrders }: { initialOrders: any[] }) {
                                     </td>
                                     <td className="p-6" onClick={(e) => e.stopPropagation()}>
                                         <div className="flex flex-col gap-2">
-                                            <span className={`w-fit px-2 py-0.5 rounded text-[10px] font-black uppercase ${
-                                                order.status === 'paid' ? 'bg-green-100 text-green-700' : 
-                                                order.status === 'shipped' ? 'bg-blue-100 text-blue-700' : 
-                                                'bg-amber-100 text-amber-700'
-                                            }`}>
+                                            <span className={`w-fit px-2 py-0.5 rounded text-[10px] font-black uppercase ${order.status === 'paid' ? 'bg-green-100 text-green-700' :
+                                                    order.status === 'shipped' ? 'bg-blue-100 text-blue-700' :
+                                                        'bg-amber-100 text-amber-700'
+                                                }`}>
                                                 {order.status}
                                             </span>
                                             <select
@@ -127,9 +145,9 @@ export default function OrderList({ initialOrders }: { initialOrders: any[] }) {
                                 alt="M-Pesa Receipt Full"
                                 className="object-contain w-full h-full"
                             />
-                            <a 
-                                href={selectedOrder.receipt_url} 
-                                target="_blank" 
+                            <a
+                                href={selectedOrder.receipt_url}
+                                target="_blank"
                                 className="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black shadow-sm border border-slate-200"
                             >
                                 OPEN FULL ↗

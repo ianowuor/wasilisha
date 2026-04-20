@@ -9,6 +9,7 @@ export async function submitOrder(formData: FormData) {
   const sellerId = formData.get('seller_id') as string
   const customerName = formData.get('customer_name') as string
   const customerPhone = formData.get('customer_phone') as string
+  const customerEmail = formData.get('customer_email') as string
   const deliveryLocation = formData.get('delivery_location') as string
   const amount = formData.get('amount') as string
   const receiptFile = formData.get('receipt') as File
@@ -44,6 +45,7 @@ export async function submitOrder(formData: FormData) {
         seller_id: sellerId,
         customer_name: customerName,
         customer_phone: customerPhone,
+        customer_email: customerEmail,
         delivery_location: deliveryLocation,
         amount: parseFloat(amount),
         receipt_url: publicUrl,
